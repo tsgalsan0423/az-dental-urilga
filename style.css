@@ -37,7 +37,7 @@ h1 strong{display:block;font-size:2.15em;line-height:.98;padding-bottom:.1em;bac
 .from{position:absolute;left:6%;top:9%;line-height:1.35}.from b{display:block;font-size:1.25em}
 .stamp{position:absolute;right:6%;top:8%;width:17%;transform:rotate(2deg);filter:drop-shadow(0 1px 2px rgba(6,42,77,.4))}
 .mark2{position:absolute;right:15%;top:9%;width:33%;opacity:.6;transform:rotate(-9deg)}
-.to{white-space:pre-line;position:absolute;left:21%;top:46%;font:400 2.750em/1.12 'Great Vibes',cursive}
+.to{white-space:pre-line;position:absolute;left:21%;top:46%;font:700 2.300em/1.15 Cormorant,Georgia,serif}
 .airmail{position:absolute;left:0;right:0;bottom:0;height:4.5%;background:repeating-linear-gradient(115deg,var(--navy) 0 5%,#fff 5% 7%,var(--or) 7% 12%,#fff 12% 14%)}
 .liner{inset:0;border-radius:4px;background:radial-gradient(circle,#fff 1px,transparent 1.600px) 0 0/16px 16px,#e8789f}
 .slip{left:5%;right:5%;top:6%;height:88%;background:#fffdf8;border-radius:3px;display:grid;place-items:center}.slip img{width:22%;height:auto}
@@ -104,7 +104,7 @@ dl{display:grid;gap:14px}dl>div{display:grid;grid-template-columns:60px 1fr;gap:
 dt{font-size:14px;color:#a3305a;font-weight:700}dd{font:700 26px/1.15 Cormorant,Georgia,serif;color:var(--ink)}dd.tba{font-weight:700;color:#4a6078;text-decoration:underline dotted 1.5px #d9849c;text-underline-offset:6px}
 .mh,.hh{transform-origin:32px 32px;animation:tick 8s linear infinite}.hh{animation-duration:96s}@keyframes tick{to{rotate:360deg}}.pin{animation:hop 2.6s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-4px)}}
 .acts{display:flex;flex-direction:column;align-items:stretch;gap:12px}#again{align-self:center;display:inline-flex;align-items:center;gap:9px;padding:8px 24px;border-radius:99px;border:1.5px solid #dd97a4;font-weight:700;color:var(--navy);background:#fff0f4}#again svg{width:18px;transition:rotate .6s var(--spring)}#again:hover svg{rotate:-180deg}
-.sign{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 16px;padding-top:12px;border-top:1.5px solid #f0c5d0}.sign b{display:block;font:400 38px/1.1 'Great Vibes',cursive;color:var(--navy)}.sign svg{width:64px;rotate:-10deg;filter:drop-shadow(0 4px 5px rgba(90,5,40,.35))}
+.sign{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 16px;padding-top:12px;border-top:1.5px solid #f0c5d0}.sign b{display:block;font:700 32px/1.15 Cormorant,Georgia,serif;color:var(--navy)}.sign svg{width:64px;rotate:-10deg;filter:drop-shadow(0 4px 5px rgba(90,5,40,.35))}
 
 
 /* бүртгэл */
