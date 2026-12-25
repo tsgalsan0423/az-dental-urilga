@@ -132,6 +132,9 @@ $('tilt').onclick = function () { if (body.classList.contains('ask')) open(); };
 /* картын чимэглэл, хуанли */
 document.querySelectorAll('.or').forEach(function (o, i) { o.addEventListener('pointerdown', function () { if (!RM) o.animate([{ rotate: '0deg' }, { rotate: '34deg' }, { rotate: '-26deg' }, { rotate: '17deg' }, { rotate: '-9deg' }, { rotate: '0deg' }], { duration: 1700, easing: 'ease-in-out' }); var r = o.querySelector('svg').getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 12); Music.note(i * 2); }); });
 
+/* картын шүд дээр дарахад үсэрнэ */
+document.querySelectorAll('.pet').forEach(function (p, i) { p.addEventListener('pointerdown', function () { var r = p.getBoundingClientRect(); if (!RM) p.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 4px', scale: '1.1 .88' }, { translate: '0 -34px', scale: '.95 1.07' }, { translate: '0 0', scale: '1.07 .93' }, { translate: '0 0', scale: '1 1' }], { duration: 700, easing: 'ease-in-out' }); sparks(r.left + r.width / 2, r.top + r.height * .6, 18, ['#ff8fb5', '#ffffff', '#ffd98a']); Music.note(i + 3); }); });
+
 /* 3D дүрс дээр дарах */
 var ti = 0, bt = 0, taps = 0;
 function place() { var h = S('head'), b = $('bubble'); if (!h) return; var w = b.offsetWidth; b.style.transform = 'translate(' + Math.min(innerWidth - w - 10, Math.max(10, h.x - w / 2)).toFixed(1) + 'px,' + Math.max(8, h.y - b.offsetHeight - 22).toFixed(1) + 'px)'; }

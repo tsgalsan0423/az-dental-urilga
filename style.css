@@ -130,4 +130,38 @@ dt{font-size:14px;color:#a3305a;font-weight:700}dd{font:700 26px/1.15 Cormorant,
 @media(max-width:640px){.face{grid-template-columns:minmax(0,1fr)}.a{padding:24px 22px;gap:6px}.clogo{width:78px;height:78px;padding:11px}.a h2{font-size:60px}.b{padding:18px 22px 24px}dd{font-size:23px}#card .a{padding:84px 22px 132px}.wave{width:76px}.a::after{height:128px}#cTitle{font-size:74px}.clogo{width:78px;height:78px}#garland .or{scale:.8}#garland .or:nth-of-type(2),#garland .or:nth-of-type(3){display:none}#card .b{padding:34px 34px 36px}.b::before{inset:12px}.b::after{inset:16px}
  }
 @media(max-height:500px) and (orientation:landscape){h1{font-size:22px}.script{font-size:23px}.lead{font-size:14px}.chips{margin-top:8px}#toLetter{margin-top:4px;font-size:14px}#card{margin-top:0;max-height:calc(100dvh - 16px)}#wrap{z-index:30}.clogo{width:64px;height:64px;padding:9px}.a h2{font-size:48px}.a,.b,#card .b{padding:58px 34px 26px}#card .a{padding:58px 22px 160px}.a::after{height:170px}.or:nth-of-type(3){display:none}#cTitle{font-size:56px}.halo{padding:4px}#post{--w:min(50vw,86vh)}#say{top:8px;font-size:24px}#choice{top:auto;bottom:8px}}
+
+/* зүрхний дүрс */
+:root{--heart:url(heart.svg)}
+/* картын хөөрхөн загвар: зүүн 30%, баруун 70% */
+#card{width:min(1040px,calc(100vw - 28px));border-radius:30px;background:#fff5f8}
+.face{grid-template-columns:3fr 7fr}
+#card .a{padding:96px 14px 150px;gap:14px;background:radial-gradient(circle at 18% 22%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 80% 30%,#fff 0 1.6px,transparent 2.2px),radial-gradient(circle at 62% 14%,#ffe3ef 0 1.2px,transparent 1.8px),linear-gradient(#4b3a86,#9a62a8 45%,#f3a2c4 82%)}
+#card .a::after{height:150px}#card .halo{padding:5px;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 40px 8px rgba(255,190,215,.5)}#card .clogo{width:78px;height:78px;padding:12px}
+.pet{width:min(100%,196px);display:block;overflow:visible;cursor:pointer;filter:drop-shadow(0 8px 12px rgba(70,30,90,.28));transform-origin:50% 95%;animation:bob 3.2s ease-in-out infinite}@keyframes bob{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+.lid{transform-origin:100px 123px;animation:blink 4.6s infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}.hold{transform-origin:100px 170px;animation:beat 1.5s ease-in-out infinite}@keyframes beat{0%,60%,100%{transform:none}30%{transform:scale(1.13)}}
+#card .b{padding:88px clamp(38px,4.6vw,62px) 40px;gap:0;background:radial-gradient(circle,#ffdce8 0 3px,transparent 3.6px) 0 0/34px 34px,radial-gradient(circle,#ffe6ee 0 3px,transparent 3.6px) 17px 17px/34px 34px,#fff5f8}
+/* зөөлөн долгион зах, оёдол шиг хүрээ */
+#card .b::after{border:0;border-radius:0;opacity:1;inset:0 auto 0 -15px;width:30px;background:radial-gradient(circle,#fff5f8 0 14.500px,transparent 15.500px) 50% 0/30px 30px repeat-y}
+#card .b::before{inset:18px 18px 18px 26px;border:2px dashed #f7a8c3;border-radius:22px;background:rgba(255,250,252,.78)}
+#card .b>.hrt{position:absolute;left:var(--x);top:var(--y);width:var(--z);aspect-ratio:1;background:#ffadc8;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat;rotate:var(--r);animation:bob 3.6s ease-in-out infinite}
+.top{text-align:center}.top p{color:var(--ink);text-wrap:balance}#card .kick{display:inline-block;padding:5px 18px;border-radius:99px;background:#ffd9e6;color:#8d1f4d;font-size:15px}
+#card #cTitle{font-weight:400;font-size:clamp(68px,8vw,96px);line-height:1.1;font-family:'Great Vibes',cursive;padding:.16em .25em;margin:-.1em 0 -.08em;background-image:linear-gradient(100deg,#b8265a 0 18%,#ee6b99 38%,#ff9dbd 50%,#e0457b 64%,#b8265a 84%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;filter:none}
+#card dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:46px}
+#card dl>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0 10px 16px;border-radius:24px;background:#fff;border:2px solid #ffd0df;box-shadow:0 8px 18px rgba(220,90,140,.13);transition:translate .45s var(--spring)}
+#card .ic{width:64px;margin-top:-30px;transition:rotate .5s var(--spring),scale .5s var(--spring)}@media(hover:hover){#card dl>div:hover{translate:0 -5px}#card dl>div:hover .ic{rotate:-9deg;scale:1.12}}
+#card dd{font-size:22px;overflow-wrap:anywhere}#card dd.tba{font-size:20px;color:#6b5270;text-decoration:none}
+#card .sign{margin:16px 4px 14px;padding:0;border:0}#card .sign svg{width:58px}
+#fFront .acts{flex-direction:row;align-items:center}#fFront .acts .btn{flex:1}#fFront .acts #again{min-height:50px}#fFront .acts #again.solo{margin:auto}
+#card #fForm .a,#card #fDone .a{padding:96px 26px 150px 20px;justify-content:center}#card .a h2.sm{font-size:28px}#fForm .pet,#fDone .pet{width:150px}
+#card input:not([type=radio]),#card select,#card .ans span{border-radius:16px;border-color:#c98aa2}
+@media(max-width:640px){
+ #card{border-radius:26px}.face{grid-template-columns:minmax(0,1fr)}
+ #fFront .a{flex-direction:row}#card #fFront .a{padding:62px 20px 40px;gap:20px}#card .a::after{height:165px;background-size:max(100%,380px) auto}#card .hrt{margin-top:-62px}#fFront .pet{width:132px}#card .clogo{width:70px;height:70px}
+ #card #fForm .a,#card #fDone .a{padding:64px 20px 134px;gap:6px}#fForm .pet,#fDone .pet{width:92px}
+ #card .b{padding:40px 30px 34px}#card .b::before{inset:20px 11px 12px}#card .b::after{inset:-14px 0 auto;width:auto;height:30px;background:radial-gradient(circle,#fff5f8 0 14.500px,transparent 15.500px) 0 50%/30px 30px repeat-x}
+ #card dl{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}#card dl>div{display:grid;grid-template-columns:52px 1fr;text-align:left;gap:14px;padding:10px 14px;border-radius:20px}#card .ic{width:52px;margin:0}
+ #card #cTitle{font-size:74px}#fFront .acts{flex-direction:column;align-items:stretch}#fFront .acts #again{align-self:center;min-height:44px}#garland .or:nth-of-type(3){display:none}
+}
+@media(max-height:760px) and (min-width:641px){#card .a{padding:80px 12px 120px}#card .b{padding-top:74px;padding-bottom:32px}#card dl{margin-top:40px}#card #cTitle{font-size:76px}.pet{width:min(100%,170px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
