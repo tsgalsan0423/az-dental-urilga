@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>AZ Dental урилга</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AZ Dental-ийн хамт олонд зориулсан урилга">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04182f">
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<header id="brand"><span class="mark"><img src="logo.webp" alt="" width="440" height="391"></span><b data-t="brand"></b></header>
+<button id="sound" type="button" aria-pressed="false" aria-label="Хөгжим асаах">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 10 4 4m0-4-4 4"/></svg>
+</button>
+
+<main>
+<section id="hero">
+ <p class="script" data-t="greeting"></p>
+ <h1><span data-t="year"></span> <strong data-t="title"></strong></h1>
+ <p class="lead" data-t="text"></p>
+ <ul class="chips"><li data-t="dateShort"></li><li data-t="time"></li><li data-t="place"></li></ul>
+ <button id="toLetter" type="button"><i aria-hidden="true"></i><span data-t="letterHint"></span></button>
+</section>
+
+<section id="post" aria-label="Захидал" hidden>
+ <p id="say" aria-live="polite" data-t="arrived"></p>
+ <div id="tilt" aria-hidden="true"><div id="env">
+  <div class="front">
+   <p class="from"><span data-t="fromLabel"></span><b data-t="brand"></b></p>
+   <svg class="stamp" viewBox="0 0 100 122"><rect x="2" y="2" width="96" height="118" fill="#fff" stroke="#fff" stroke-width="5" stroke-dasharray="0 8" stroke-linecap="round"/><rect x="2" y="2" width="96" height="118" fill="#fff"/><rect x="9" y="9" width="82" height="104" fill="#003f72"/><circle cx="72" cy="29" r="9" fill="#ffe9b0"/><path d="M9 92q22-12 42-3t40-3v27H9z" fill="#e6f1fb"/><use href="#tooth" transform="translate(48 63) scale(23)" fill="#fff"/><path d="M31 47q-2-20 19-22 15 2 25 14l-10 0 0 9z" fill="#e8322a"/><path d="M29 49q19-8 38-1" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="76" cy="41" r="5" fill="#fff"/><circle cx="41" cy="60" r="2.200" fill="#062a4d"/><circle cx="55" cy="60" r="2.200" fill="#062a4d"/><path d="M43 66q5 5 10 0" stroke="#062a4d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+   <svg class="mark2" viewBox="0 0 150 90" fill="none" stroke="#062a4d" stroke-width="2"><circle cx="45" cy="45" r="36"/><circle cx="45" cy="45" r="27"/><path d="M84 30q11-6 21 0t21 0 20 0M84 44q11-6 21 0t21 0 20 0M84 58q11-6 21 0t21 0 20 0"/><use href="#tooth" transform="translate(45 45) scale(13)" fill="#062a4d" stroke="none"/></svg>
+   <p class="to" data-t="toLine"></p>
+   <i class="airmail"></i>
+  </div>
+  <div class="back">
+   <i class="liner"></i>
+   <div class="slip"><img src="logo.webp" alt=""></div>
+   <i class="pocket"></i><svg class="fold" viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 64 50 30 100 64M0 0l50 36L100 0" fill="none" stroke="#9db4c9" stroke-width=".35"/></svg>
+   <div class="flap"><i></i></div>
+   <svg class="seal" viewBox="0 0 100 100"><defs><radialGradient id="wax" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb03a"/><stop offset=".5" stop-color="#f0541f"/><stop offset="1" stop-color="#b3160f"/></radialGradient><path id="wx" d="M50 4c10 0 13 6 21 8s16 4 18 13 7 12 6 23-1 15-7 22-4 15-13 18-13 9-25 8-17-1-25-7-15-6-17-16-6-13-4-24 0-17 8-24S20 13 29 11 40 4 50 4z"/></defs>
+    <g class="l"><use href="#wx" fill="url(#wax)"/><circle cx="50" cy="50" r="31" fill="#c22a14"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffb27d" stroke-opacity=".6"/><use href="#tooth" transform="translate(50 51) scale(18)" fill="#ff8a4a"/></g>
+    <g class="r"><use href="#wx" fill="url(#wax)"/><circle cx="50" cy="50" r="31" fill="#c22a14"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffb27d" stroke-opacity=".6"/><use href="#tooth" transform="translate(50 51) scale(18)" fill="#ff8a4a"/></g></svg>
+  </div>
+ </div>
+ </div>
+ <div id="choice"><button id="accept" class="btn" type="button"><span data-t="accept"></span></button><button id="decline" type="button"><span data-t="decline"></span></button></div>
+</section>
+
+<div id="wrap"><article id="card" hidden>
+<div id="garland" aria-hidden="true"><img src="garland.svg" alt=""><i class="or" style="--x:9%;--l:38px;--s:3.4s"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="17" fill="#b3160f"/><circle cx="17" cy="18" r="13" fill="#ee3b2f"/><path d="M4 22q16 8 32 0" stroke="#ffd257" stroke-width="3" fill="none"/><ellipse cx="12" cy="12" rx="4" ry="2.500" fill="#fff" opacity=".8"/></svg></i><i class="or" style="--x:40.500%;--l:26px;--s:4.1s"><svg viewBox="0 0 40 40"><use href="#tooth" transform="translate(20 20) scale(15)" fill="#fff" stroke="#e9b949" stroke-width=".1"/></svg></i><i class="or" style="--x:59.500%;--l:34px;--s:3.8s"><svg viewBox="0 0 40 40"><path d="m20 2 5.300 11.500 12.700 1.500-9.400 8.600 2.500 12.400L20 29.800 8.900 36l2.500-12.400L2 15l12.700-1.500z" fill="#ffc83d" stroke="#d98a12" stroke-width="1.500" stroke-linejoin="round"/></svg></i><i class="or" style="--x:92%;--l:44px;--s:3.6s"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="17" fill="#003f72"/><circle cx="17" cy="18" r="13" fill="#1f76b8"/><path d="M20 9v24M9 15l22 12M31 15 9 27" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="12" cy="12" rx="4" ry="2.500" fill="#fff" opacity=".8"/></svg></i></div>
+ <div class="face" id="fFront">
+  <div class="a">
+   <div class="halo"><img class="clogo" src="logo.webp" alt="AZ Dental" width="440" height="391"></div>
+   <p class="kick"><span data-t="year"></span> <span data-t="titleLow"></span></p>
+   <h2 id="cTitle" tabindex="-1" data-t="cardTitle"></h2>
+   <p data-t="text"></p>
+  </div>
+  <div class="b">
+   <dl>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="50" height="46" rx="8" fill="#fff" stroke="#003f72" stroke-width="2.500"/><path d="M7 26v-6a8 8 0 0 1 8-8h34a8 8 0 0 1 8 8v6z" fill="#e8322a"/><path d="M20 6v11M44 6v11" stroke="#003f72" stroke-width="4" stroke-linecap="round"/><path id="calStar" d="m32 30 3.300 7.200 7.900.9-5.900 5.300 1.600 7.700-6.900-3.900-6.900 3.900 1.600-7.700-5.900-5.300 7.900-.9z" fill="#ffb52e"/><text id="calDay" x="32" y="50" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="21" fill="#062a4d"></text></svg><div><dt data-t="dateLabel"></dt><dd data-t="date"></dd></div></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#ffc83d"/><circle cx="32" cy="32" r="20.500" fill="#fff" stroke="#003f72" stroke-width="2.500"/><path d="M32 15v3M32 46v3M15 32h3M46 32h3" stroke="#003f72" stroke-width="2.500" stroke-linecap="round"/><path class="hh" d="M32 32V22" stroke="#062a4d" stroke-width="4" stroke-linecap="round"/><path class="mh" d="M32 32V18" stroke="#e8322a" stroke-width="2.500" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#062a4d"/></svg><div><dt data-t="timeLabel"></dt><dd data-t="time"></dd></div></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="17" ry="4.500" fill="#cfe0ee"/><g class="pin"><path d="M32 55C19 40 13 32 13 23a19 19 0 0 1 38 0c0 9-6 17-19 32z" fill="#ff7a1f"/><circle cx="32" cy="23" r="12.500" fill="#fff"/><use href="#tooth" transform="translate(32 23.500) scale(7)" fill="#003f72"/></g></svg><div><dt data-t="placeLabel"></dt><dd data-t="placeFull"></dd></div></div>
+   </dl>
+   <div class="sign"><p><span data-t="signLabel"></span><b data-t="sign"></b></p><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c10 0 13 6 21 8s16 4 18 13 7 12 6 23-1 15-7 22-4 15-13 18-13 9-25 8-17-1-25-7-15-6-17-16-6-13-4-24 0-17 8-24S20 13 29 11 40 4 50 4z" fill="url(#wax2)"/><circle cx="50" cy="50" r="31" fill="#c22a14" stroke="#ffb27d" stroke-opacity=".6"/><use href="#tooth" transform="translate(50 51) scale(18)" fill="#ff9a5a"/></svg></div>
+   <div class="acts"><button id="toForm" class="btn" type="button" hidden><span id="toFormText"></span> <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><button id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v5h5"/></svg><span data-t="again"></span></button></div>
+  </div>
+ </div>
+ <form class="face" id="fForm" novalidate hidden>
+  <div class="a"><svg class="wave" viewBox="-1.3 -1.75 2.9 3.1" aria-hidden="true"><use href="#tooth" fill="#fff"/><path d="M-.78-.72q.02-.8.8-.84.6.05.98.6l-.36.02-.02.3z" fill="#e8322a"/><path d="M-.84-.66q.72-.3 1.5-.02" stroke="#fff" stroke-width=".26" stroke-linecap="round" fill="none"/><circle cx="1.05" cy="-.92" r=".17" fill="#fff"/><circle cx="-.3" cy="-.15" r=".08" fill="#062a4d"/><circle cx=".3" cy="-.15" r=".08" fill="#062a4d"/><path d="M-.2.1q.2.2.4 0" stroke="#062a4d" stroke-width=".07" stroke-linecap="round" fill="none"/></svg><h2 id="rTitle" class="sm" tabindex="-1" data-t="formTitle"></h2><p data-t="formText"></p></div>
+  <div class="b">
+   <label for="name" data-t="nameLabel"></label><input id="name" maxlength="80" autocomplete="name" spellcheck="false" aria-describedby="eName"><p class="err" id="eName" aria-live="polite"></p>
+   <label for="role" data-t="roleLabel"></label><select id="role" aria-describedby="eRole"></select><p class="err" id="eRole" aria-live="polite"></p>
+   <div class="ans" role="radiogroup" aria-labelledby="rTitle" aria-describedby="eAnswer">
+    <label><input type="radio" name="coming" id="ansYes" value="yes"><span data-t="yes"></span></label><label><input type="radio" name="coming" id="ansNo" value="no"><span data-t="no"></span></label>
+   </div><p class="err" id="eAnswer" aria-live="polite"></p>
+   <button class="btn" id="send" type="submit"><span data-t="send"></span></button><p class="err" id="eSend" role="alert"></p>
+   <button class="link" id="backBtn" type="button" data-t="back"></button>
+  </div>
+ </form>
+ <div class="face" id="fDone" hidden>
+  <div class="a"><svg class="wave" viewBox="-1.3 -1.75 2.9 3.1" aria-hidden="true"><use href="#tooth" fill="#fff"/><path d="M-.78-.72q.02-.8.8-.84.6.05.98.6l-.36.02-.02.3z" fill="#e8322a"/><path d="M-.84-.66q.72-.3 1.5-.02" stroke="#fff" stroke-width=".26" stroke-linecap="round" fill="none"/><circle cx="1.05" cy="-.92" r=".17" fill="#fff"/><circle cx="-.3" cy="-.15" r=".08" fill="#062a4d"/><circle cx=".3" cy="-.15" r=".08" fill="#062a4d"/><path d="M-.2.1q.2.2.4 0" stroke="#062a4d" stroke-width=".07" stroke-linecap="round" fill="none"/></svg><h2 id="dTitle" tabindex="-1"></h2></div>
+  <div class="b mid"><p class="who" id="dName"></p><p id="dRole"></p><p class="pill" id="dAnswer"></p><p id="dText"></p>
+   <div class="acts"><button class="btn" id="viewBtn" type="button"><span data-t="view"></span></button><button class="link" id="changeBtn" type="button" data-t="change"></button></div></div>
+ </div>
+ </article></div>
+
+</main>
+<p id="bubble" aria-live="polite"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="wax2" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb03a"/><stop offset=".5" stop-color="#f0541f"/><stop offset="1" stop-color="#b3160f"/></radialGradient><path id="tooth" d="M-.95-.55C-1.050-1.150-.45-1.250 0-1 .45-1.250 1.050-1.150.95-.55.9-.1.75.2.65.75.58 1.200.25 1.250.2.8.17.5.1.35 0 .35-.1.35-.17.5-.2.8-.25 1.250-.58 1.200-.65.75-.75.2-.9-.1-.95-.55z"/></defs></svg>
+
+<script src="content.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+<script src="three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

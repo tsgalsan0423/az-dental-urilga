@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Урилгын админ</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="logo.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<main id="login" hidden><form id="loginForm"><img src="logo.webp" alt="" width="440" height="391"><h1>Урилгын админ</h1>
+ <label for="em">Имэйл</label><input id="em" type="email" autocomplete="username" required><label for="pw">Нууц үг</label><input id="pw" type="password" autocomplete="current-password" required><p class="err" id="loginErr" role="alert"></p><button class="main">Нэвтрэх</button></form></main>
+<div id="app" hidden>
+ <header><img src="logo.webp" alt="" width="440" height="391"><b>Урилгын админ</b>
+  <nav role="tablist" aria-label="Хэсэг"><button role="tab" id="tabPeople" aria-controls="people">Бүртгэл</button><button role="tab" id="tabText" aria-controls="text">Текст засах</button></nav>
+  <a href="./" target="_blank" rel="noopener">Урилгыг нээх</a><button id="logout">Гарах</button></header>
+ <section id="people" role="tabpanel" aria-labelledby="tabPeople">
+  <dl id="sum"><div class="y"><dd id="nYes">0</dd><dt>Ирнэ</dt></div><div><dd id="nNo">0</dd><dt>Ирэхгүй</dt></div><div><dd id="nWait">0</dd><dt>Хариу өгөөгүй</dt></div></dl>
+  <div class="bar"><input id="find" type="search" placeholder="Нэрээр хайх" aria-label="Нэрээр хайх"><select id="show" aria-label="Шүүх"><option value="">Бүгд</option><option value="yes">Ирнэ</option><option value="no">Ирэхгүй</option><option value="wait">Хариу өгөөгүй</option></select>
+   <label class="sw"><input type="checkbox" id="open"><span>Бүртгэл нээлттэй</span></label><button type="button" class="btn" id="export">Excel-д татах</button></div>
+  <div class="tw"><table><thead><tr><th>Нэр</th><th>Албан тушаал</th><th>Хариу</th><th>Бүртгүүлсэн</th><th><span class="vh">Үйлдэл</span></th></tr></thead><tbody id="rows"></tbody></table><p id="none" hidden></p></div>
+  <details id="inv"><summary>Урьсан хүмүүсийн жагсаалт</summary><p>Ажилтнуудынхаа нэрийг мөр бүрд нэгийг бичвэл хэн хариу өгөөгүйг харуулна. Энэ жагсаалтыг зөвхөн админ харна. Нэрийг бүртгүүлсэн нэртэй нь тулгадаг тул өөрөөр бичсэн бол таарахгүй байж болно.</p><label for="names">Нэрс</label><textarea id="names" rows="8"></textarea><button class="main" id="saveNames">Жагсаалт хадгалах</button></details>
+ </section>
+ <section id="text" role="tabpanel" aria-labelledby="tabText" hidden>
+  <form id="fields"></form>
+  <aside><div class="views" id="views" role="group" aria-label="Урьдчилж харах хэсэг"></div><div class="phone"><iframe id="pv" title="Урилгыг урьдчилж харах"></iframe></div></aside>
+  <div id="save"><span id="state" role="status"></span><button type="button" id="undo">Болих</button><button type="button" class="main" id="saveBtn">Хадгалах</button></div>
+ </section>
+</div>
+<p id="toast" role="status"></p>
+<script src="content.js"></script><script src="config.js"></script><script src="api.js"></script><script src="admin.js"></script>
+</body></html>
