@@ -41,9 +41,12 @@ $('export').onclick = function () {
   el('a', { href: url, download: 'urilga-burtgel.csv' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 };
 
+function save(blob) { var url = URL.createObjectURL(blob); el('a', { href: url, download: 'az-dental-story.png' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); }
 $('story').onclick = async function () {
   var b = $('story'); b.disabled = true;
-  try { var cv = await Story.draw(draft, $('guest').value), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), url = URL.createObjectURL(blob); el('a', { href: url, download: 'az-dental-story.png' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); }
+  try { var cv = await Story.draw(draft, $('guest').value), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), file = new File([blob], 'az-dental-story.png', { type: 'image/png' });
+    /* утсан дээр хуваалцах цонхоор шууд Instagram руу, компьютерт файлаар */
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }).catch(function (e) { if (e.name !== 'AbortError') save(blob); }); } else save(blob); }
   catch (e) { toast('Зургийг бэлдэж чадсангүй. Дахин оролдоно уу.'); }
   b.disabled = false;
 };
