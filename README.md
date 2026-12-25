@@ -4,6 +4,7 @@
 
 - `index.html`: урилга
 - `admin.html`: текст засах, бүртгүүлсэн хүмүүсийг харах
+- `story.js`, `story.webp`: админаас татах Instagram Story зураг
 - `supabase/setup.sql`: мэдээллийн сангийн бүтэц, эрх
 - `config.js`: Supabase-ийн хаяг, publishable түлхүүр
 

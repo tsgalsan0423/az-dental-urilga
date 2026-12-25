@@ -35,7 +35,7 @@ async function flip() { var e = $('env'); await anim(e, [{ transform: 'rotateY(0
 
 /* дугтуй нээгдэнэ */
 async function open() {
-  if (stage !== 'post' || busy) return; busy = true; body.classList.remove('ask'); if (!muted) music(true); var er = $('env').getBoundingClientRect(); await anim($('env').querySelector('.seal'), [{ transform: 'translate(-50%,-50%)' }, { transform: 'translate(-50%,-50%) scale(.82)' }, { transform: 'translate(-54%,-50%) scale(1.14) rotate(-5deg)' }, { transform: 'translate(-46%,-50%) scale(1.14) rotate(5deg)' }, { transform: 'translate(-50%,-50%) scale(1.08)' }], 420, 'ease-in-out'); sparks(er.left + er.width / 2, er.top + er.height * .58, 34, ['#ff8a1f', '#ec2b24', '#ffd21f']);
+  if (stage !== 'post' || busy) return; busy = true; body.classList.remove('ask'); if (!muted) music(true); var er = $('env').getBoundingClientRect(); await anim($('env').querySelector('.seal'), [{ transform: 'translate(-50%,-50%)' }, { transform: 'translate(-50%,-50%) scale(.82)' }, { transform: 'translate(-54%,-50%) scale(1.14) rotate(-5deg)' }, { transform: 'translate(-46%,-50%) scale(1.14) rotate(5deg)' }, { transform: 'translate(-50%,-50%) scale(1.08)' }], 420, 'ease-in-out'); sparks(er.left + er.width / 2, er.top + er.height * .58, 34, ['#ff8fb5', '#e0457b', '#ffd9e6']);
   var env = $('env'), q = function (s) { return env.querySelector(s); };
   anim(q('.seal .l'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(-38px,46px) rotate(-38deg)', opacity: 0 }], 650, 'ease-in');
   await anim(q('.seal .r'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,50px) rotate(34deg)', opacity: 0 }], 650, 'ease-in');
@@ -97,7 +97,7 @@ $('backBtn').onclick = $('viewBtn').onclick = function () { turn('card'); };
 function kick(el, c) { if (RM) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); el.addEventListener('animationend', function () { el.classList.remove(c); }, { once: true }); }
 
 /* дэлгэцийн оч, баярын цаас */
-var bits = [], cx = $('conf').getContext('2d'), bitLast = 0, WARM = ['#ffd21f', '#ff8a1f', '#ec2b24', '#ffffff', '#3d9be6'];
+var bits = [], cx = $('conf').getContext('2d'), bitLast = 0, WARM = ['#ffd98a', '#ff8fb5', '#e0457b', '#ffffff', '#ffc2d6'];
 function addBits(L) { if (RM) return; var c = $('conf'), dp = Math.min(2, devicePixelRatio || 1); if (!bits.length) { c.width = innerWidth * dp; c.height = innerHeight * dp; cx.setTransform(dp, 0, 0, dp, 0, 0); bitLast = performance.now(); requestAnimationFrame(bitLoop); } bits = bits.concat(L); }
 function bitLoop(t) {
   var dt = Math.min(.05, Math.max(0, (t - bitLast) / 1000)); bitLast = t; cx.clearRect(0, 0, innerWidth, innerHeight);
