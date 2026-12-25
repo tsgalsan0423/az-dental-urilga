@@ -8,14 +8,14 @@ function wrap(g, text, max) {
 }
 /* name хоосон бол нэр бичих зураас үлдээнэ */
 async function draw(c, name) {
-  var fonts = ["66px 'Great Vibes'", '700 60px Cormorant', '500 34px Manrope', '700 34px Manrope'], all = Object.values(c).concat(name || '').join(' ');
+  var fonts = ['700 60px Cormorant', '500 34px Manrope', '700 34px Manrope'], all = Object.values(c).concat(name || '').join(' ');
   var got = await Promise.all([image('story.webp'), image('logo.webp')].concat(fonts.map(function (f) { return document.fonts.load(f, all); })));
   var cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = W; cv.height = H; g.drawImage(got[0], 0, 0, W, H);
   var sh = g.createLinearGradient(0, 0, 0, 960); sh.addColorStop(0, 'rgba(4,18,40,.35)'); sh.addColorStop(.7, 'rgba(4,18,40,.3)'); sh.addColorStop(1, 'rgba(4,18,40,0)'); g.fillStyle = sh; g.fillRect(0, 0, W, 960);
   g.textAlign = 'center'; g.textBaseline = 'middle';
   var items = [{ h: 136, logo: true }];
   function text(v, font, size, lead, color, gap, max) { v = (v || '').trim(); if (!v) return; g.font = font.replace('$', size); var L = wrap(g, v, max || 920); L.forEach(function (t, i) { items.push({ t: t, font: g.font, h: lead, color: color, gap: i ? 0 : gap, max: 960 }); }); }
-  text(c.storyHello, "400 $px 'Great Vibes'", 72, 84, '#ffd3e2', 10);
+  text(c.storyHello, '700 $px Cormorant', 64, 78, '#ffd3e2', 10);
   items.push({ name: (name || '').trim(), h: 92, gap: 0 });
   text(c.storyText, '500 $px Manrope', 36, 50, '#f2f7fc', 26, 800);
   text(c.storyTitle, '700 $px Cormorant', 92, 98, 'title', 10, 980);
