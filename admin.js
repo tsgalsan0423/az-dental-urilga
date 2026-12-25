@@ -43,7 +43,7 @@ $('export').onclick = function () {
 
 $('story').onclick = async function () {
   var b = $('story'); b.disabled = true;
-  try { var cv = await Story.draw(draft), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), url = URL.createObjectURL(blob); el('a', { href: url, download: 'az-dental-story.png' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); }
+  try { var cv = await Story.draw(draft, $('guest').value), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), url = URL.createObjectURL(blob); el('a', { href: url, download: 'az-dental-story.png' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); }
   catch (e) { toast('Зургийг бэлдэж чадсангүй. Дахин оролдоно уу.'); }
   b.disabled = false;
 };
