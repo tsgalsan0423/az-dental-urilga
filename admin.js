@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var $ = function (i) { return document.getElementById(i); }, data = null, saved = {}, draft = {}, view = 'card', at = '', HERO = ['year', 'title', 'dateShort', 'place'], poll = 0, armed = null;
+var $ = function (i) { return document.getElementById(i); }, data = null, saved = {}, draft = {}, view = 'done', at = '', poll = 0, armed = null;
 
 function el(tag, props, kids) { var e = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(function (k) { e.append(k); }); return e; }
 var tt; function toast(m) { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { $('toast').classList.remove('on'); }, 3500); }
@@ -23,7 +23,7 @@ function drawPeople() {
   $('rows').replaceChildren.apply($('rows'), list.map(function (x) {
     var r = x.r, act = el('td');
     if (r) { var b = el('button', { type: 'button', textContent: armed === r.id ? 'Устгахыг батлах' : 'Устгах' }); b.setAttribute('aria-label', x.name + ': ' + b.textContent); b.onclick = function () { if (armed !== r.id) { armed = r.id; drawPeople(); setTimeout(function () { if (armed === r.id) { armed = null; drawPeople(); } }, 4000); return; } armed = null; Api.admin('urilga_admin_delete', { p_id: r.id }).then(refresh).then(function () { toast(x.name + ' устгагдлаа.'); }).catch(fail); }; act.append(b); }
-    return el('tr', {}, [el('td', { textContent: x.name }), el('td', { textContent: r ? r.role : '' }), el('td', {}, [el('span', { className: 'tag ' + x.k, textContent: { yes: 'Ирнэ', no: 'Ирэхгүй', wait: 'Хариу өгөөгүй' }[x.k] })]), el('td', { textContent: r ? when(r.created) + (r.updated !== r.created ? ' (өөрчилсөн)' : '') : '' }), act]);
+    return el('tr', {}, [el('td', { textContent: x.name }), el('td', { textContent: r ? r.role : '' }), el('td', {}, [el('span', { className: 'tag ' + x.k, textContent: { yes: r && r.role === 'Зочин' ? 'Урилга авсан' : 'Ирнэ', no: 'Ирэхгүй', wait: 'Хариу өгөөгүй' }[x.k] })]), el('td', { textContent: r ? when(r.created) + (r.updated !== r.created ? ' (өөрчилсөн)' : '') : '' }), act]);
   }));
   $('none').hidden = list.length > 0; $('none').textContent = R.length || wait.length ? 'Тохирох хүн олдсонгүй.' : 'Одоогоор хэн ч бүртгүүлээгүй байна.';
 }
@@ -36,17 +36,14 @@ $('export').onclick = function () {
   /* томьёо болж уншигдахаас хамгаална */
   function cell(v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
   function time(v) { return new Date(v).toLocaleString('sv-SE', { timeZone: 'Asia/Ulaanbaatar' }); }
-  var rows = [['Овог, нэр', 'Албан тушаал', 'Хариу', 'Бүртгүүлсэн', 'Өөрчилсөн']].concat(data.rsvps.map(function (r) { return [r.name, r.role, r.coming ? 'Ирнэ' : 'Ирэхгүй', time(r.created), time(r.updated)]; }));
+  var rows = [['Овог, нэр', 'Албан тушаал', 'Хариу', 'Бүртгүүлсэн', 'Өөрчилсөн']].concat(data.rsvps.map(function (r) { return [r.name, r.role, !r.coming ? 'Ирэхгүй' : r.role === 'Зочин' ? 'Урилга авсан' : 'Ирнэ', time(r.created), time(r.updated)]; }));
   var url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' }));
   el('a', { href: url, download: 'urilga-burtgel.csv' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 };
 
-function save(blob) { var url = URL.createObjectURL(blob); el('a', { href: url, download: 'az-dental-story.png' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); }
 $('story').onclick = async function () {
   var b = $('story'); b.disabled = true;
-  try { var cv = await Story.draw(draft, $('guest').value), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), file = new File([blob], 'az-dental-story.png', { type: 'image/png' });
-    /* утсан дээр хуваалцах цонхоор шууд Instagram руу, компьютерт файлаар */
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }).catch(function (e) { if (e.name !== 'AbortError') save(blob); }); } else save(blob); }
+  try { var cv = await Story.draw(draft, $('guest').value), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }); await Story.save(blob, 'az-dental-story.png'); }
   catch (e) { toast('Зургийг бэлдэж чадсангүй. Дахин оролдоно уу.'); }
   b.disabled = false;
 };
@@ -59,7 +56,7 @@ function mark() { var d = dirty(); $('saveBtn').disabled = $('undo').disabled = 
 function preview() { var w = $('pv').contentWindow; if (w && $('pv').src) w.postMessage({ content: draft, view: view, at: at }, location.origin); }
 var pt; function later() { clearTimeout(pt); pt = setTimeout(preview, 150); }
 function setView(v) { view = v; at = ''; drawViews(); preview(); }
-function drawViews() { $('views').replaceChildren.apply($('views'), [['hero', 'Нүүр'], ['post', 'Дугтуй'], ['card', 'Карт'], ['form', 'Бүртгэл'], ['done', 'Баярлалаа']].map(function (v) { var b = el('button', { type: 'button', textContent: v[1], onclick: function () { setView(v[0]); } }); b.setAttribute('aria-pressed', String(view === v[0])); return b; })); }
+function drawViews() { $('views').replaceChildren.apply($('views'), [['hero', 'Нүүр'], ['post', 'Дугтуй'], ['form', 'Нэр бичих'], ['done', 'Нэртэй урилга']].map(function (v) { var b = el('button', { type: 'button', textContent: v[1], onclick: function () { setView(v[0]); } }); b.setAttribute('aria-pressed', String(view === v[0])); return b; })); }
 function drawFields() {
   var opened = Array.from($('fields').querySelectorAll('details')).filter(function (d) { return d.open; }).map(function (d) { return d.id; });
   $('fields').replaceChildren.apply($('fields'), Content.groups.map(function (g, i) {
@@ -67,7 +64,7 @@ function drawFields() {
       var k = f[0], long = f[3] === 'long', input = el(long ? 'textarea' : 'input', { id: 'f-' + k, value: draft[k], maxLength: 1500, placeholder: f[4] ? 'Жишээ: ' + f[4] : '' }); if (long) input.rows = Math.min(8, Math.max(2, draft[k].split('\n').length + 1));
       var reset = el('button', { type: 'button', textContent: 'Анхны үг', hidden: draft[k] === f[2] || !f[2] }); reset.setAttribute('aria-label', f[1] + ': анхны үгийг буцаах');
       function change(v) { draft[k] = v; reset.hidden = v === f[2] || !f[2]; mark(); later(); }
-      input.oninput = function () { change(input.value); }; input.onfocus = function () { at = k; view = HERO.includes(k) ? 'hero' : g.view; drawViews(); preview(); }; reset.onclick = function () { input.value = f[2]; change(f[2]); input.focus(); };
+      input.oninput = function () { change(input.value); }; input.onfocus = function () { at = k; view = g.view; drawViews(); preview(); }; reset.onclick = function () { input.value = f[2]; change(f[2]); input.focus(); };
       box.append(el('div', { className: 'f' }, [el('span', {}, [el('label', { htmlFor: 'f-' + k, textContent: f[1] }), reset]), input]));
     });
     return el('details', { id: 'g-' + g.id, open: opened.length ? opened.includes('g-' + g.id) : i === 0 }, [el('summary', { textContent: g.name }), box]);
@@ -75,7 +72,7 @@ function drawFields() {
 }
 $('fields').onsubmit = function (e) { e.preventDefault(); };
 $('undo').onclick = function () { draft = Object.assign({}, saved); drawFields(); preview(); };
-$('saveBtn').onclick = async function () { $('saveBtn').disabled = true; var sent = Object.assign({}, draft); if (!sent.roles.trim()) { toast('Албан тушаалын жагсаалт хоосон байж болохгүй.'); return mark(); } try { data.version = await Api.admin('urilga_admin_content', { p_content: changed(sent), p_version: data.version }); saved = sent; toast('Хадгалагдлаа. Урилга шинэчлэгдсэн.'); } catch (e) { fail(e); } mark(); };
+$('saveBtn').onclick = async function () { $('saveBtn').disabled = true; var sent = Object.assign({}, draft); try { data.version = await Api.admin('urilga_admin_content', { p_content: changed(sent), p_version: data.version }); saved = sent; toast('Хадгалагдлаа. Урилга шинэчлэгдсэн.'); } catch (e) { fail(e); } mark(); };
 addEventListener('message', function (e) { if (e.origin === location.origin && e.source === $('pv').contentWindow && e.data === 'urilga-ready') preview(); });
 addEventListener('beforeunload', function (e) { if (dirty()) e.preventDefault(); });
 

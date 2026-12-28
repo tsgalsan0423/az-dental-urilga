@@ -2,9 +2,9 @@
 
 Ажилтнуудад зориулсан 3D урилга. GitHub Pages дээр ажиллана. Текст, бүртгэл Supabase-д хадгалагдана.
 
-- `index.html`: урилга
+- `index.html`: урилга. Зочин нэрээ бичээд нэртэй урилгын зургаа авна
 - `admin.html`: текст засах, бүртгүүлсэн хүмүүсийг харах
-- `story.js`, `story.webp`: админаас татах Instagram Story зураг
+- `story.js`, `story.webp`: нэртэй урилга, Instagram Story зураг
 - `supabase/setup.sql`: мэдээллийн сангийн бүтэц, эрх
 - `config.js`: Supabase-ийн хаяг, publishable түлхүүр
 

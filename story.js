@@ -28,7 +28,7 @@ async function draw(c, name) {
     y += i.gap || 0; var m = y + i.h / 2; y += i.h;
     if ('name' in i) {
       g.strokeStyle = '#f08cab'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-310, y); g.lineTo(310, y); g.stroke();
-      if (i.name) { g.font = '700 84px Cormorant'; g.fillStyle = '#3a2350'; g.fillText(i.name, 0, m, 620); }
+      if (i.name) { var z = 84; do { g.font = '700 ' + z + 'px Cormorant'; z -= 4; } while (z > 40 && g.measureText(i.name).width > 660); g.fillStyle = '#3a2350'; g.fillText(i.name, 0, m, 720); }
       return;
     }
     g.font = i.font;
@@ -37,5 +37,11 @@ async function draw(c, name) {
   });
   g.restore(); return cv;
 }
-window.Story = { draw: draw };
+/* утсан дээр хуваалцах цонхоор шууд Instagram руу, бусад үед файлаар */
+async function save(blob, name) {
+  var file = new File([blob], name, { type: 'image/png' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { return await navigator.share({ files: [file] }); } catch (e) { if (e.name === 'AbortError') return; } }
+  var a = document.createElement('a'), url = URL.createObjectURL(blob); a.href = url; a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+}
+window.Story = { draw: draw, save: save };
 })();
