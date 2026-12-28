@@ -11,19 +11,27 @@ $('loginForm').onsubmit = async function (e) { e.preventDefault(); $('loginErr')
 $('logout').onclick = function () { if (dirty() && !confirm('Хадгалаагүй засвар байна. Гарах уу?')) return; Api.logout().then(function () { draft = Object.assign({}, saved); location.reload(); }); };
 
 /* --- бүртгэл --- */
+/* нэртэй холбоосыг хэд хэдэн төхөөрөмжөөс нээсэн ч нэг мөр болно */
+function merge(list) { var seen = {}; return list.filter(function (r) { r.ids = [r.id]; if (r.role !== 'Зочин') return true; var f = seen[r.name]; if (f) { f.ids.push(r.id); return false; } seen[r.name] = r; return true; }); }
+function guestNames() { return Guests.map(function (g) { return g[1]; }).concat(data.invited.filter(function (n) { return !Guests.some(function (g) { return g[1] === n; }); })); }
+function linkButton(name) {
+  var g = Guests.find(function (x) { return x[1] === name; }); if (!g) return '';
+  var url = new URL(g[0], location.href).href, b = el('button', { type: 'button', className: 'copy', textContent: 'Холбоос хуулах' }); b.setAttribute('aria-label', name + ': холбоос хуулах');
+  b.onclick = function () { navigator.clipboard.writeText(url).then(function () { toast(name + ': холбоос хуулагдлаа.'); }, function () { prompt('Холбоос', url); }); }; return b;
+}
 function words(n) { return n.toLocaleLowerCase('mn').split(/[\s.,\-]+/).filter(Boolean); }
 function matches(name, r) { var a = words(name), b = words(r.name); return a.length > 0 && b.length > 0 && (a.every(function (w) { return b.includes(w); }) || (b.length > 1 && b.every(function (w) { return a.includes(w); }))); }
 function when(v) { return new Date(v).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' }); }
 function drawPeople() {
-  var R = data.rsvps, wait = data.invited.filter(function (n) { return !R.some(function (r) { return matches(n, r); }); });
-  $('nYes').textContent = R.filter(function (r) { return r.coming; }).length; $('nNo').textContent = R.filter(function (r) { return !r.coming; }).length; $('nWait').textContent = data.invited.length ? wait.length : '–';
+  var R = merge(data.rsvps), wait = guestNames().filter(function (n) { return !R.some(function (r) { return matches(n, r); }); });
+  $('nYes').textContent = R.filter(function (r) { return r.coming; }).length; $('nNo').textContent = R.filter(function (r) { return !r.coming; }).length; $('nWait').textContent = wait.length;
   $('open').checked = data.open;
   var list = R.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; }).map(function (r) { return { r: r, name: r.name, k: r.coming ? 'yes' : 'no' }; }).concat(wait.map(function (n) { return { name: n, k: 'wait' }; }));
   var f = $('find').value.trim().toLocaleLowerCase('mn'), s = $('show').value; list = list.filter(function (x) { return (!s || x.k === s) && x.name.toLocaleLowerCase('mn').includes(f); });
   $('rows').replaceChildren.apply($('rows'), list.map(function (x) {
-    var r = x.r, act = el('td');
-    if (r) { var b = el('button', { type: 'button', textContent: armed === r.id ? 'Устгахыг батлах' : 'Устгах' }); b.setAttribute('aria-label', x.name + ': ' + b.textContent); b.onclick = function () { if (armed !== r.id) { armed = r.id; drawPeople(); setTimeout(function () { if (armed === r.id) { armed = null; drawPeople(); } }, 4000); return; } armed = null; Api.admin('urilga_admin_delete', { p_id: r.id }).then(refresh).then(function () { toast(x.name + ' устгагдлаа.'); }).catch(fail); }; act.append(b); }
-    return el('tr', {}, [el('td', { textContent: x.name }), el('td', { textContent: r ? r.role : '' }), el('td', {}, [el('span', { className: 'tag ' + x.k, textContent: { yes: r && r.role === 'Зочин' ? 'Урилга авсан' : 'Ирнэ', no: 'Ирэхгүй', wait: 'Хариу өгөөгүй' }[x.k] })]), el('td', { textContent: r ? when(r.created) + (r.updated !== r.created ? ' (өөрчилсөн)' : '') : '' }), act]);
+    var r = x.r, act = el('td', {}, [linkButton(x.name)]);
+    if (r) { var b = el('button', { type: 'button', textContent: armed === r.id ? 'Устгахыг батлах' : 'Устгах' }); b.setAttribute('aria-label', x.name + ': ' + b.textContent); b.onclick = function () { if (armed !== r.id) { armed = r.id; drawPeople(); setTimeout(function () { if (armed === r.id) { armed = null; drawPeople(); } }, 4000); return; } armed = null; Promise.all(r.ids.map(function (id) { return Api.admin('urilga_admin_delete', { p_id: id }); })).then(refresh).then(function () { toast(x.name + ' устгагдлаа.'); }).catch(fail); }; act.append(b); }
+    return el('tr', {}, [el('td', { textContent: x.name }), el('td', { textContent: r ? r.role : '' }), el('td', {}, [el('span', { className: 'tag ' + x.k, textContent: { yes: r && r.role === 'Зочин' ? 'Урилгаа нээсэн' : 'Ирнэ', no: 'Ирэхгүй', wait: 'Нээгээгүй' }[x.k] })]), el('td', { textContent: r ? when(r.created) + (r.updated !== r.created ? ' (өөрчилсөн)' : '') : '' }), act]);
   }));
   $('none').hidden = list.length > 0; $('none').textContent = R.length || wait.length ? 'Тохирох хүн олдсонгүй.' : 'Одоогоор хэн ч бүртгүүлээгүй байна.';
 }
@@ -36,7 +44,7 @@ $('export').onclick = function () {
   /* томьёо болж уншигдахаас хамгаална */
   function cell(v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
   function time(v) { return new Date(v).toLocaleString('sv-SE', { timeZone: 'Asia/Ulaanbaatar' }); }
-  var rows = [['Овог, нэр', 'Албан тушаал', 'Хариу', 'Бүртгүүлсэн', 'Өөрчилсөн']].concat(data.rsvps.map(function (r) { return [r.name, r.role, !r.coming ? 'Ирэхгүй' : r.role === 'Зочин' ? 'Урилга авсан' : 'Ирнэ', time(r.created), time(r.updated)]; }));
+  var rows = [['Овог, нэр', 'Албан тушаал', 'Хариу', 'Бүртгүүлсэн', 'Өөрчилсөн']].concat(merge(data.rsvps).map(function (r) { return [r.name, r.role, !r.coming ? 'Ирэхгүй' : r.role === 'Зочин' ? 'Урилгаа нээсэн' : 'Ирнэ', time(r.created), time(r.updated)]; }));
   var url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' }));
   el('a', { href: url, download: 'urilga-burtgel.csv' }).click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 };
@@ -56,7 +64,7 @@ function mark() { var d = dirty(); $('saveBtn').disabled = $('undo').disabled = 
 function preview() { var w = $('pv').contentWindow; if (w && $('pv').src) w.postMessage({ content: draft, view: view, at: at }, location.origin); }
 var pt; function later() { clearTimeout(pt); pt = setTimeout(preview, 150); }
 function setView(v) { view = v; at = ''; drawViews(); preview(); }
-function drawViews() { $('views').replaceChildren.apply($('views'), [['hero', 'Нүүр'], ['post', 'Дугтуй'], ['form', 'Нэр бичих'], ['done', 'Нэртэй урилга']].map(function (v) { var b = el('button', { type: 'button', textContent: v[1], onclick: function () { setView(v[0]); } }); b.setAttribute('aria-pressed', String(view === v[0])); return b; })); }
+function drawViews() { $('views').replaceChildren.apply($('views'), [['hero', 'Нүүр'], ['post', 'Дугтуй'], ['done', 'Нэртэй урилга']].map(function (v) { var b = el('button', { type: 'button', textContent: v[1], onclick: function () { setView(v[0]); } }); b.setAttribute('aria-pressed', String(view === v[0])); return b; })); }
 function drawFields() {
   var opened = Array.from($('fields').querySelectorAll('details')).filter(function (d) { return d.open; }).map(function (d) { return d.id; });
   $('fields').replaceChildren.apply($('fields'), Content.groups.map(function (g, i) {

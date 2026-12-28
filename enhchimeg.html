@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="mn" data-guest="Б.Энхчимэг">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>AZ Dental шинэ жилийн урилга</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Хамт олондоо шинэ жилийн баярын мэнд хүргэж, үдэшлэгтээ хүндэтгэн урьж байна.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Б.Энхчимэг танд: AZ Dental шинэ жилийн урилга">
+<meta property="og:description" content="Хамт олондоо шинэ жилийн баярын мэнд хүргэж, үдэшлэгтээ хүндэтгэн урьж байна.">
+<meta property="og:url" content="https://tsgalsan0423.github.io/az-dental-urilga/enhchimeg">
+<meta property="og:image" content="https://tsgalsan0423.github.io/az-dental-urilga/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04182f">
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<header id="brand"><span class="mark"><img src="logo.webp" alt="" width="440" height="391"></span><b data-t="brand"></b></header>
+<button id="sound" type="button" aria-pressed="false" aria-label="Хөгжим асаах">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 10 4 4m0-4-4 4"/></svg>
+</button>
+
+<main>
+<section id="hero">
+ <p class="script" data-t="greeting"></p>
+ <h1><span data-t="year"></span> <strong data-t="title"></strong></h1>
+ <p class="lead" data-t="text"></p>
+ <ul class="chips"><li data-t="dateShort"></li><li data-t="time"></li><li data-t="place"></li></ul>
+ <button id="openInv" class="btn" type="button"><span data-t="openInvite"></span></button>
+</section>
+
+<section id="post" aria-label="Урилга" hidden>
+ <p id="say" aria-live="polite" data-t="arrived"></p>
+ <div id="tilt" aria-hidden="true"><div id="env">
+  <div class="front">
+   <p class="from"><span data-t="fromLabel"></span><b data-t="brand"></b></p>
+   <svg class="stamp" viewBox="0 0 100 122"><rect x="2" y="2" width="96" height="118" fill="#fff" stroke="#fff" stroke-width="5" stroke-dasharray="0 8" stroke-linecap="round"/><rect x="2" y="2" width="96" height="118" fill="#fff"/><rect x="9" y="9" width="82" height="104" fill="#003f72"/><circle cx="72" cy="29" r="9" fill="#ffe9b0"/><path d="M9 92q22-12 42-3t40-3v27H9z" fill="#e6f1fb"/><use href="#tooth" transform="translate(48 63) scale(23)" fill="#fff"/><path d="M31 47q-2-20 19-22 15 2 25 14l-10 0 0 9z" fill="#e65a8c"/><path d="M29 49q19-8 38-1" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="76" cy="41" r="5" fill="#fff"/><circle cx="41" cy="60" r="2.200" fill="#062a4d"/><circle cx="55" cy="60" r="2.200" fill="#062a4d"/><path d="M43 66q5 5 10 0" stroke="#062a4d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+   <svg class="mark2" viewBox="0 0 150 90" fill="none" stroke="#062a4d" stroke-width="2"><circle cx="45" cy="45" r="36"/><circle cx="45" cy="45" r="27"/><path d="M84 30q11-6 21 0t21 0 20 0M84 44q11-6 21 0t21 0 20 0M84 58q11-6 21 0t21 0 20 0"/><use href="#tooth" transform="translate(45 45) scale(13)" fill="#062a4d" stroke="none"/></svg>
+   <p class="to" data-t="toLine"></p>
+   <i class="airmail"></i>
+  </div>
+  <div class="back">
+   <i class="liner"></i>
+   <div class="slip"><img src="logo.webp" alt=""></div>
+   <i class="pocket"></i><svg class="fold" viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 64 50 30 100 64M0 0l50 36L100 0" fill="none" stroke="#9db4c9" stroke-width=".35"/></svg>
+   <div class="flap"><i></i></div>
+   <svg class="seal" viewBox="0 0 100 100"><defs><radialGradient id="wax" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb3cc"/><stop offset=".5" stop-color="#e65a8c"/><stop offset="1" stop-color="#a81f52"/></radialGradient><path id="wx" d="M50 4c10 0 13 6 21 8s16 4 18 13 7 12 6 23-1 15-7 22-4 15-13 18-13 9-25 8-17-1-25-7-15-6-17-16-6-13-4-24 0-17 8-24S20 13 29 11 40 4 50 4z"/></defs>
+    <g class="l"><use href="#wx" fill="url(#wax)"/><circle cx="50" cy="50" r="31" fill="#c83a6d"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffd0de" stroke-opacity=".6"/><use href="#tooth" transform="translate(50 51) scale(18)" fill="#ffb6cc"/></g>
+    <g class="r"><use href="#wx" fill="url(#wax)"/><circle cx="50" cy="50" r="31" fill="#c83a6d"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffd0de" stroke-opacity=".6"/><use href="#tooth" transform="translate(50 51) scale(18)" fill="#ffb6cc"/></g></svg>
+  </div>
+ </div>
+ </div>
+ <div id="choice"><button id="accept" class="btn" type="button"><span data-t="accept"></span></button><button id="decline" type="button"><span data-t="decline"></span></button></div>
+</section>
+
+<div id="wrap"><article id="card" hidden>
+ <div id="fDone" hidden>
+  <img id="inv" width="1080" height="1920" alt="" tabindex="-1"><p id="plain" hidden></p>
+  <div class="acts"><button class="btn" id="saveImg" type="button"><span data-t="saveImage"></span></button>
+   <p><button class="link" id="again" type="button" data-t="again"></button></p></div>
+ </div>
+ </article></div>
+
+</main>
+<p id="bubble" aria-live="polite"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="tooth" d="M-.95-.55C-1.050-1.150-.45-1.250 0-1 .45-1.250 1.050-1.150.95-.55.9-.1.75.2.65.75.58 1.200.25 1.250.2.8.17.5.1.35 0 .35-.1.35-.17.5-.2.8-.25 1.250-.58 1.200-.65.75-.75.2-.9-.1-.95-.55z"/></defs></svg>
+
+<script src="content.js?v=8"></script>
+<script src="config.js?v=8"></script>
+<script src="api.js?v=8"></script>
+<script src="music.js?v=8"></script>
+<script src="story.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="three.min.js"></script>
+<script src="scene.js?v=8"></script>
+</body>
+</html>

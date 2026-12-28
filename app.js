@@ -2,23 +2,23 @@
 'use strict';
 var $ = function (i) { return document.getElementById(i); }, body = document.body, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var stage = 'hero', busy = false, tries = 0, timer = 0;
-var PREVIEW = /[?&]preview\b/.test(location.search) && parent !== self, KEY = 'az-dental-urilga-hariu';
-var C = Object.assign({}, Content.defaults), mine = null;
-var EMPTY = { dateShort: 'noDate', time: 'noTime', place: 'noPlace' }, GUEST = 'Зочин', shot = null;
+var PREVIEW = /[?&]preview\b/.test(location.search) && parent !== self, NAME = document.documentElement.dataset.guest || '', KEY = 'az-dental-urilga:' + NAME;
+var C = Object.assign({}, Content.defaults);
+var EMPTY = { dateShort: 'noDate', time: 'noTime', place: 'noPlace' }, shot = null;
 function lines(k) { return C[k].split('\n').map(function (v) { return v.trim(); }).filter(Boolean); }
 
 /* бичвэрийг дэлгэцэд тавина */
 function applyContent(c) {
   Object.assign(C, c); document.title = C.pageTitle || C.brand;
-  document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.dataset.t, v = C[k], none = !v && EMPTY[k]; el.textContent = none ? C[EMPTY[k]] : v; el.classList.toggle('tba', !!none); });
+  document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.dataset.t, v = k === 'toLine' && NAME ? C.storyHello + '\n' + NAME : C[k], none = !v && EMPTY[k]; el.textContent = none ? C[EMPTY[k]] : v; el.classList.toggle('tba', !!none); });
 }
-applyContent({}); if (!PREVIEW) mine = stored();
+applyContent({});
 
 function S(fn, a) { if (window.Scene && Scene.ok && Scene[fn]) return Scene[fn](a); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, RM ? 0 : ms); }); }
 function anim(el, frames, ms, ease, opt) { var a = el.animate(frames, Object.assign({ duration: RM ? 1 : ms, easing: ease || 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }, opt)); return a.finished.catch(function () {}); }
 function clearAnims(root) { root.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); }
-function setStage(s) { stage = s; body.classList.remove('s-post', 's-card'); if (s !== 'done') body.classList.remove('inv-on'); if (s !== 'hero') body.classList.add(s === 'post' ? 's-post' : 's-card'); S('center', s !== 'hero'); }
+function setStage(s) { stage = s; body.classList.remove('s-post', 's-card'); if (s !== 'hero') body.classList.add(s === 'post' ? 's-post' : 's-card'); S('center', s !== 'hero'); }
 /* дугтуй "Урилгаа нээх" товчноос нисэж ирнэ */
 async function fly() {
   if (stage !== 'hero' || busy) return; busy = true; clearTimeout(timer); $('bubble').classList.remove('on'); S('skip');
@@ -40,19 +40,13 @@ async function open() {
   anim(env, [{ transform: 'none' }, { transform: 'translateY(18vh)' }], 850);
   await anim(q('.slip'), [{ transform: 'none' }, { transform: 'translateY(-72%)' }], 850); Music.chime();
   anim(env, [{ transform: 'translateY(18vh)', opacity: 1 }, { transform: 'translateY(60vh)', opacity: 0 }], 600, 'ease-in');
-  var first = mine && await makeInvite(mine.name) ? 'done' : 'form'; showCard(first); reveal($(FACES[first][0]), 260); await anim($('card'), [{ transform: 'translateY(90px) rotateX(-55deg) scale(.5)', opacity: 0 }, { transform: 'translateY(-10px) rotateX(9deg) scale(1.02)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }], 950, 'cubic-bezier(.2,.7,.2,1)'); $('card').getAnimations().forEach(function (a) { a.cancel(); });
+  register(); await makeInvite(NAME || C.everyone); showCard(); reveal(); await anim($('card'), [{ transform: 'translateY(90px) rotateX(-55deg) scale(.5)', opacity: 0 }, { transform: 'translateY(-10px) rotateX(9deg) scale(1.02)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }], 950, 'cubic-bezier(.2,.7,.2,1)'); $('card').getAnimations().forEach(function (a) { a.cancel(); });
   $('post').hidden = true; busy = false; confetti(); Music.chime(); S('party');
 }
-var FACES = { form: ['fForm', 'rTitle'], done: ['fDone', 'inv'] };
-function showCard(f) { $('card').hidden = false; $('card').classList.toggle('inv', f === 'done'); body.classList.toggle('inv-on', f === 'done'); Object.keys(FACES).forEach(function (k) { $(FACES[k][0]).hidden = k !== f; }); setStage(f); $('card').scrollTop = 0; if (!PREVIEW) $(FACES[f][1]).focus({ preventScroll: true }); snap(); }
-async function turn(f) {
-  if (busy) return; busy = true; var c = $('card'), d = f === 'form' ? -1 : 1; c.style.transform = '';
-  await anim(c, [{ transform: 'rotateY(0deg) scale(1)' }, { transform: 'rotateY(' + d * 90 + 'deg) scale(.94)' }], 300, 'cubic-bezier(.5,0,.9,.5)'); showCard(f); reveal($(FACES[f][0]));
-  await anim(c, [{ transform: 'rotateY(' + -d * 90 + 'deg) scale(.94)' }, { transform: 'rotateY(' + d * 6 + 'deg) scale(1)', offset: .62 }, { transform: 'rotateY(0deg) scale(1)' }], 620, 'cubic-bezier(.1,.6,.3,1)'); c.getAnimations().forEach(function (a) { a.cancel(); }); busy = false;
-}
-function reveal(face, d0) { if (RM) return; face.querySelectorAll('.a>*,.b>*:not(.hrt),.acts>*').forEach(function (el, i) { el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: (d0 || 0) + 40 * i, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }
+function showCard() { $('card').hidden = $('fDone').hidden = false; setStage('done'); if (!PREVIEW) $('inv').focus({ preventScroll: true }); }
+function reveal() { if (RM) return; document.querySelectorAll('.acts>*').forEach(function (el, i) { el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 260 + 40 * i, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }
 
-/* "Татгалзах" товч зугтана */
+/* "Дараа болъё" товч зугтана */
 var decline = $('decline');
 function dodge() {
   if (!body.classList.contains('ask')) return; var L = lines('dodge'); $('say').textContent = L.length ? L[tries % L.length] : C.arrived; tries++;
@@ -66,36 +60,27 @@ decline.addEventListener('click', dodge);
 async function again() {
   if (busy) return; busy = true; var c = $('card'), env = $('env'); $('say').textContent = C.arrived;
   await anim(c, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(60px) rotateX(-30deg) scale(.6)', opacity: 0 }], 420, 'ease-in');
-  c.hidden = true; clearAnims(c); c.style.transform = ''; clearAnims($('post')); clearAnims(env); env.classList.remove('flipped'); env.querySelector('.flap').classList.remove('open'); decline.style.transform = ''; tries = 0; body.classList.remove('ask'); setStage('hero'); busy = false; snap(); $('openInv').focus({ preventScroll: true }); arm(15000);
+  c.hidden = true; clearAnims(c); c.style.transform = ''; clearAnims($('post')); clearAnims(env); env.classList.remove('flipped'); env.querySelector('.flap').classList.remove('open'); decline.style.transform = ''; tries = 0; body.classList.remove('ask'); setStage('hero'); busy = false; $('openInv').focus({ preventScroll: true }); arm(15000);
 }
 $('again').onclick = again;
 
-/* зочин нэрээ бичихэд нэр нь Supabase-д бүртгэгдэж, нэртэй урилгын зураг гарна */
-function stored(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else { v = JSON.parse(localStorage.getItem(KEY)); return v && v.name ? v : null; } } catch (e) { return null; } }
-async function makeInvite(name) {
-  try {
-    var cv = await Story.draw(C, name), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }), img = $('inv');
-    if (shot) URL.revokeObjectURL(shot.url); shot = { blob: blob, url: URL.createObjectURL(blob) };
-    img.src = shot.url; img.alt = [C.storyHello, name, C.storyText, C.storyTitle, C.storyNote, C.dateShort, C.time, C.place, C.storyDress].filter(Boolean).join('. '); await img.decode().catch(function () {}); return true;
-  } catch (e) { return false; }
+/* нэртэй холбоосоор орсон хүн дугтуйгаа нээхэд нэр нь нэг удаа бүртгэгдэнэ. Бүртгэл амжаагүй ч урилга гарна */
+function register() {
+  if (!NAME || !Api.ready) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  Api.call('urilga_rsvp', { p_name: NAME, p_role: 'Зочин', p_coming: true, p_ticket: null }).then(function (t) { localStorage.setItem(KEY, t); }).catch(function () {});
 }
-function nameOk() { var ok = /\p{L}/u.test($('name').value); $('eName').textContent = ok ? '' : C.errName; $('name').setAttribute('aria-invalid', String(!ok)); return ok; }
-$('fForm').addEventListener('input', function () { if ($('eName').textContent) nameOk(); $('eSend').textContent = ''; snap(); });
-$('fForm').addEventListener('submit', async function (e) {
-  e.preventDefault(); if (busy || PREVIEW) return;
-  if (!nameOk()) { kick($('name'), 'bad'); return $('name').focus(); }
-  /* өмнө бүртгүүлсэн хүний албан тушаал, хариу хэвээр үлдэнэ */
-  var old = mine || {}, d = { name: $('name').value.replace(/\s+/g, ' ').trim(), role: old.role || GUEST, coming: old.coming !== false, ticket: old.ticket };
-  busy = true; $('send').disabled = true; $('eSend').textContent = '';
+async function makeInvite(name) {
+  var img = $('inv'); img.alt = [C.storyHello, name, C.storyText, C.storyTitle, C.storyNote, C.dateShort, C.time, C.place, C.storyDress].filter(Boolean).join('\n'); $('plain').textContent = img.alt;
   try {
-    if (Api.ready) d.ticket = await Api.call('urilga_rsvp', { p_name: d.name, p_role: d.role, p_coming: d.coming, p_ticket: d.ticket || null }).catch(function (x) { if (x.status === 403) return d.ticket; throw x; });
-    if (!await makeInvite(d.name)) throw new Error();
-    mine = d; stored(d); busy = false; await turn('done'); confetti(); Music.chime(); S('party');
-  } catch (x) { $('eSend').textContent = x.status && x.message || C.errSend; }
-  finally { busy = false; $('send').disabled = false; }
-});
-$('changeBtn').onclick = function () { if (mine) $('name').value = mine.name; turn('form'); };
-$('saveImg').onclick = function () { if (shot) Story.save(shot.blob, 'az-dental-urilga.png'); };
+    var cv = await Story.draw(C, name), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+    if (shot) URL.revokeObjectURL(shot.url); shot = { blob: blob, url: URL.createObjectURL(blob) };
+    img.src = shot.url; await img.decode().catch(function () {});
+  } catch (e) {}
+  /* зураг бэлдэж чадаагүй бол урилгын үг нь бичвэрээр харагдана */
+  img.hidden = !shot; $('plain').hidden = !!shot;
+}
+$('saveImg').onclick = async function () { if (!shot) await makeInvite(NAME || C.everyone); if (shot) Story.save(shot.blob, 'az-dental-urilga.png'); };
 function kick(el, c) { if (RM) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); el.addEventListener('animationend', function () { el.classList.remove(c); }, { once: true }); }
 
 /* дэлгэцийн оч, баярын цаас */
@@ -125,17 +110,9 @@ function tiltLoop(t) {
   requestAnimationFrame(tiltLoop); var dt = Math.min(.05, (t - tl) / 1000); tl = t; if ($('bubble').classList.contains('on')) place(); if (stage === 'hero') return;
   var k = 1 - Math.exp(-7 * dt), s = t / 1000, ix = mouse ? mx : Math.sin(s * .9) * .55, iy = mouse ? my : Math.cos(s * .7) * .5; tx += (ix - tx) * k; ty += (iy - ty) * k;
   if (stage === 'post') $('tilt').style.transform = 'translateY(' + (Math.sin(s * 1.6) * 7).toFixed(2) + 'px) rotateX(' + (-ty * 11).toFixed(2) + 'deg) rotateY(' + (tx * 15).toFixed(2) + 'deg)';
-  else if (stage === 'form' || stage === 'done') { if ($('card').style.transform) $('card').style.transform = ''; }
-  else if (stage === 'card' && mouse) $('card').style.transform = 'rotateX(' + (-ty * 2.4).toFixed(2) + 'deg) rotateY(' + (tx * 3.4).toFixed(2) + 'deg)';
 }
 if (!RM) requestAnimationFrame(tiltLoop);
 $('tilt').onclick = function () { if (body.classList.contains('ask')) open(); };
-
-/* картын чимэглэл, хуанли */
-document.querySelectorAll('.or').forEach(function (o, i) { o.addEventListener('pointerdown', function () { if (!RM) o.animate([{ rotate: '0deg' }, { rotate: '34deg' }, { rotate: '-26deg' }, { rotate: '17deg' }, { rotate: '-9deg' }, { rotate: '0deg' }], { duration: 1700, easing: 'ease-in-out' }); var r = o.querySelector('svg').getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 12); Music.note(i * 2); }); });
-
-/* картын шүд дээр дарахад үсэрнэ */
-document.querySelectorAll('.pet').forEach(function (p, i) { p.addEventListener('pointerdown', function () { var r = p.getBoundingClientRect(); if (!RM) p.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 4px', scale: '1.1 .88' }, { translate: '0 -34px', scale: '.95 1.07' }, { translate: '0 0', scale: '1.07 .93' }, { translate: '0 0', scale: '1 1' }], { duration: 700, easing: 'ease-in-out' }); sparks(r.left + r.width / 2, r.top + r.height * .6, 18, ['#ff8fb5', '#ffffff', '#ffd98a']); Music.note(i + 3); }); });
 
 /* 3D дүрс дээр дарах */
 var ti = 0, bt = 0, taps = 0;
@@ -150,9 +127,7 @@ document.addEventListener('visibilitychange', function () { Music.hide(document.
 $('openInv').onclick = fly; $('accept').onclick = open;
 function arm(ms) { clearTimeout(timer); if (!RM) timer = setTimeout(fly, ms); }
 
-/* хуудас шинэчлэгдэхэд нээсэн карт хэвээр үлдэнэ */
-function snap() { var h = window.claude && claude.hot; if (h && h.snapshot) h.snapshot(function () { return { stage: stage, name: $('name').value }; }); }
-function start(d) { body.classList.add('in'); if (PREVIEW) return S('skip'); if (d && d.name) $('name').value = d.name; if (d && FACES[d.stage]) return showCard('form'); arm(14000); setTimeout(function () { if (stage === 'hero' && !busy && !ti) C.tapHint && talk(C.tapHint); }, 6300); }
+function start() { body.classList.add('in'); if (PREVIEW) return S('skip'); arm(14000); setTimeout(function () { if (stage === 'hero' && !busy && !ti) C.tapHint && talk(C.tapHint); }, 6300); }
 addEventListener('scene', function () { if (stage !== 'hero') S('center', true); });
 
 /* админы урьдчилж харах цонх */
@@ -160,12 +135,12 @@ if (PREVIEW) {
   body.classList.add('preview');
   addEventListener('scene', function () { S('skip'); });
   addEventListener('message', function (e) { if (e.origin !== location.origin || e.source !== parent || !e.data || !e.data.content) return; applyContent(e.data.content); var v = e.data.view;
-    $('card').hidden = $('post').hidden = true; body.classList.remove('ask'); if (v === 'done') { showCard(v); makeInvite('Нэр Овог'); } else if (FACES[v]) showCard(v); else if (v === 'post') { $('post').hidden = false; $('env').classList.add('flipped'); setStage('post'); body.classList.add('ask'); } else setStage('hero');
-    var t = Array.from($('card').querySelectorAll('[data-t]')).find(function (n) { return n.dataset.t === e.data.at && n.offsetParent; }); if (t) { var c = $('card'), r = t.getBoundingClientRect(), b = c.getBoundingClientRect(); c.scrollTop += r.top - b.top - c.clientHeight / 2; } });
+    $('card').hidden = $('post').hidden = true; body.classList.remove('ask'); if (v === 'done') { showCard(); makeInvite('Нэр Овог'); } else if (v === 'post') { $('post').hidden = false; $('env').classList.add('flipped'); setStage('post'); body.classList.add('ask'); } else setStage('hero');
+  });
   parent.postMessage('urilga-ready', location.origin);
 }
 /* мэдээллийн сан холбогдоогүй үед анхны бичвэрээр, бүртгэлгүй харагдана */
 else if (Api.ready) Api.call('urilga_site').then(function (d) { if (!d || !d.content) return; applyContent(Object.assign({}, Content.defaults, d.content)); }).catch(function () {});
 
-var hot = window.claude && claude.hot; if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+start();
 })();
