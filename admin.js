@@ -26,6 +26,7 @@ function drawPeople() {
   var R = merge(data.rsvps), wait = guestNames().filter(function (n) { return !R.some(function (r) { return matches(n, r); }); });
   $('nYes').textContent = R.filter(function (r) { return r.coming; }).length; $('nNo').textContent = R.filter(function (r) { return !r.coming; }).length; $('nWait').textContent = wait.length;
   $('open').checked = data.open;
+  var opened = R.filter(function (r) { return r.role === 'Зочин'; }).length; $('clear').hidden = !opened; $('clear').textContent = armed === 'clear' ? opened + ' бүртгэлийг устгахыг батлах' : '«Нээсэн»-ийг цэвэрлэх';
   var list = R.slice().sort(function (a, b) { return a.created < b.created ? 1 : -1; }).map(function (r) { return { r: r, name: r.name, k: r.coming ? 'yes' : 'no' }; }).concat(wait.map(function (n) { return { name: n, k: 'wait' }; }));
   var f = $('find').value.trim().toLocaleLowerCase('mn'), s = $('show').value; list = list.filter(function (x) { return (!s || x.k === s) && x.name.toLocaleLowerCase('mn').includes(f); });
   $('rows').replaceChildren.apply($('rows'), list.map(function (x) {
@@ -36,6 +37,13 @@ function drawPeople() {
   $('none').hidden = list.length > 0; $('none').textContent = R.length || wait.length ? 'Тохирох хүн олдсонгүй.' : 'Одоогоор хэн ч бүртгүүлээгүй байна.';
 }
 async function refresh() { var d = await Api.admin('urilga_admin_data'); data.rsvps = d.rsvps; data.open = d.open; data.invited = d.invited; drawPeople(); }
+/* «Урилгаа нээсэн» мөрүүдийг бүгдийг устгана. Албан тушаалтайгаа бүртгүүлсэн хүмүүс үлдэнэ */
+$('clear').onclick = function () {
+  if (armed !== 'clear') { armed = 'clear'; drawPeople(); setTimeout(function () { if (armed === 'clear') { armed = null; drawPeople(); } }, 5000); return; }
+  armed = null; $('clear').disabled = true;
+  Promise.all(data.rsvps.filter(function (r) { return r.role === 'Зочин'; }).map(function (r) { return Api.admin('urilga_admin_delete', { p_id: r.id }); }))
+    .then(refresh).then(function () { toast('Нээсэн бүртгэл цэвэрлэгдлээ.'); }).catch(fail).finally(function () { $('clear').disabled = false; });
+};
 $('find').oninput = $('show').onchange = drawPeople;
 $('open').onchange = function () { var v = $('open').checked; Api.admin('urilga_admin_open', { p_open: v }).then(function () { data.open = v; toast(v ? 'Бүртгэл нээгдлээ.' : 'Бүртгэл хаагдлаа.'); }).catch(function (e) { $('open').checked = !v; fail(e); }); };
 $('saveNames').onclick = function () { Api.admin('urilga_admin_invited', { p_names: $('names').value.split('\n') }).then(refresh).then(function () { $('names').value = data.invited.join('\n'); toast('Жагсаалт хадгалагдлаа.'); }).catch(fail); };

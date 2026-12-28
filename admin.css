@@ -26,3 +26,4 @@ aside{position:sticky;top:16px;align-self:start}.views{display:flex;flex-wrap:wr
 @media(max-width:620px){header b{display:none}header a{margin-left:auto}thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0}td:nth-child(2){grid-row:2}td:nth-child(3){grid-column:2;grid-row:1;text-align:right}td:nth-child(4){grid-row:3;font-size:14px}td:last-child{grid-column:2;grid-row:2/4}#sum{gap:8px}#sum div{padding:12px}#sum dd{font-size:42px}#sum dt{font-size:14px;line-height:1.25}#state{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 td .copy{color:var(--navy);margin-right:8px}
+#clear{color:#a3160f}#clear[hidden]{display:none}
