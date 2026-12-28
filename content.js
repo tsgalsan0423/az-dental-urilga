@@ -27,7 +27,7 @@
       ['change', 'Хариу өөрчлөх товч', 'Хариугаа өөрчлөх'], ['view', 'Урилга харах товч', 'Урилгаа харах'] ] },
     { id: 'story', view: 'hero', name: 'Instagram Story зураг', note: 'Энэ текст зөвхөн татах зурагт гарна. Огноо, цаг, байршлыг «Арга хэмжээ» хэсгээс авна.', fields: [
       ['storyHello', 'Нэрийн өмнөх мэндчилгээ', 'Эрхэм хүндэт'], ['storyText', 'Урьсан үг', 'Таныг АЗ шүдний эмнэлгийн шинэ жилийн үдэшлэгт урьж байна.', 'long'], ['storyTitle', 'Том гарчиг', 'Шидэт үдэш,\nгэрэлтсэн инээмсэглэл', 'long'],
-      ['storySub', 'Гарчгийн доорх үг', 'Sparkle & Shine'], ['storyNote', 'Үдэшлэгийн тухай', 'Хамтдаа бүтээсэн амжилт, гэрэлтсэн инээмсэглэл бүрээ тэмдэглэх үдэш', 'long'], ['storyDress', 'Хувцаслалт', 'Dress code: Sparkle & Shine'] ] }
+      ['storyNote', 'Үдэшлэгийн тухай', 'Хамтдаа бүтээсэн амжилт, гэрэлтсэн инээмсэглэл бүрээ тэмдэглэх үдэш', 'long'], ['storyDress', 'Хувцаслалт', 'Dress code: Sparkle & Shine'] ] }
   ], defaults = {};
   groups.forEach(function (g) { g.fields.forEach(function (f) { defaults[f[0]] = f[2]; }); });
   var api = { groups: groups, defaults: defaults };

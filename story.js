@@ -18,7 +18,6 @@ async function draw(c, name) {
   items.push({ name: (name || '').trim(), h: 100, gap: 0 });
   text(c.storyText, '500 $px Manrope', 34, 48, '#3a2350', 26, 760);
   text(c.storyTitle, '700 $px Cormorant', 78, 82, 'title', 20, 820);
-  text(c.storySub, '700 $px Manrope', 32, 46, '#b8265a', 6);
   text(c.storyNote, '500 $px Manrope', 31, 44, '#3a2350', 14, 720);
   text([c.dateShort, c.time].filter(Boolean).join(' · '), '700 $px Manrope', 50, 66, '#b8265a', 22);
   text(c.place, '700 $px Manrope', 38, 52, '#3a2350', 0, 780);
