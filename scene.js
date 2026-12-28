@@ -156,9 +156,6 @@ addA(new T.CapsuleGeometry(.05, 1.5, 6, 12), navy, .45, .62, .03, -.06); addA(ne
 mas.position.set(2.75, 1.03, 1.75); mas.rotation.y = -.22; mas.scale.setScalar(.88); scene.add(mas); shadow(2.75, 1.75, 2.9, 1.9);
 
 /* модон дээрх захидал */
-var letter = new T.Mesh(new T.PlaneGeometry(.62, .4), new T.MeshBasicMaterial({ side: T.DoubleSide, map: canvasTex(248, 160, function (g) { g.fillStyle = '#f7fafc'; g.fillRect(0, 0, 248, 160); g.strokeStyle = '#8ba6be'; g.lineWidth = 4; g.strokeRect(2, 2, 244, 156); g.beginPath(); g.moveTo(0, 0); g.lineTo(124, 92); g.lineTo(248, 0); g.stroke(); g.fillStyle = '#e0457b'; g.beginPath(); g.arc(124, 88, 20, 0, 7); g.fill(); }) }));
-letter.position.copy(onTree(.45, 1.32, 1.2)); letter.rotation.set(-.08, .2, .1); tree.add(letter);
-var lglow = sprite(glowTex, 0xffe2a0, 1.7, .5); lglow.position.copy(letter.position); lglow.position.z += .05; tree.add(lglow);
 
 /* орох цас */
 var SN = small ? 700 : 1300, sp = [], ss = []; for (i = 0; i < SN; i++) { sp.push(R(-22, 22), R(0, 16), R(-18, 15)); ss.push(R(.3, 1)); }
@@ -220,7 +217,6 @@ function animate(dt) {
   if (wob < 3) { wob += dt; tree.rotation.z = ring(wob, 9, 1.7) * .022; tree.rotation.x = ring(wob, 7.5, 1.9) * .012; }
   if (waveOn) { WR.value += dt * 5.2; if (WR.value > 10) { waveOn = false; M0.value = M1.value; WR.value = 99; } }
   if (starT < 3) starT += dt; star.rotation.y = Math.sin(clock * .7) * .28 + (starT < 1.5 ? ease(starT / 1.5) * 12.566 : 0);
-  letter.rotation.z = .1 + Math.sin(clock * 1.4) * .07; letter.rotation.y = .2 + Math.sin(clock * .9) * .12;
   if (fw > 0) { fw -= dt; if (Math.random() < dt * 2.6) burst(new T.Vector3((Math.random() - .5) * 13, 6.5 + Math.random() * 3, -3 - Math.random() * 4), 60, [[0xffd98a, 0xffffff], [0xff8fb5, 0xffe3ec], [0xe0457b, 0xffb3cc], [0x8fc4f2, 0xffffff]][Math.random() * 4 | 0], 4.6, 1.5, .5, .2); }
 }
 function draw(dt) {
@@ -233,7 +229,6 @@ function draw(dt) {
   cam.position.set(Math.sin(yaw) * Math.cos(pit) * d, Math.max(.6, 3.75 + Math.sin(pit) * d), Math.cos(yaw) * Math.cos(pit) * d); cam.lookAt(0, 3.75, 0);
   cam.setViewOffset(W, H, -view.sx * W * (.3 + .7 * k) * (1 - focus), -view.sy * H * (1 - focus * .5), W, H);
   var g = lit.value, fl = starT < 2 ? Math.exp(-2.2 * starT) : 0; halo.material.opacity = Math.min(1, .7 * g * (1 + .08 * Math.sin(clock * 2)) + fl * .5); halo.scale.setScalar(4.4 + fl * 4); rays.scale.setScalar(3.6 + fl * 5); rays.material.opacity = .75 * g; rays.material.rotation = still ? 0 : Math.sin(clock * .25) * .12 + fl * .8; amb.material.opacity = .2 * g; w1.intensity = 2.6 * (.25 + .75 * g) + fl * 1.5; w2.intensity = 1.5 * (.25 + .75 * g);
-  lglow.material.opacity = .35 + .25 * Math.sin(clock * 2.6); lglow.scale.setScalar(1.7 + .25 * Math.sin(clock * 2.6));
   renderer.render(scene, cam);
 }
 /* удаан төхөөрөмж дээр нягтралыг бууруулж, хөдөлгөөнийг жигд байлгана */
@@ -253,7 +248,6 @@ function pick(x, y) {
   if (R0.intersectBox(mBox, hitP)) { best = { k: 'tooth' }; bd = hitP.distanceTo(cam.position); }
   gifts.forEach(function (b) { if (R0.intersectBox(b.box, hitP)) { var d = hitP.distanceTo(cam.position); if (d < bd) { bd = d; best = { k: 'gift', b: b }; } } });
   if (best) return best;
-  if (letter.visible) { q = proj(letter.position); if (Math.hypot(q[0] - x, q[1] - y) < 34) return { k: 'letter' }; }
   q = proj(star.position); if (Math.hypot(q[0] - x, q[1] - y) < 40) return { k: 'star' };
   var m = 22; hang.forEach(function (h) { if (h.p.x * cam.position.x + h.p.z * cam.position.z < 0) return; var q = proj(h.p), d = Math.hypot(q[0] - x, q[1] - y); if (d < m) { m = d; best = { k: 'ball', h: h }; } });
   if (best) return best;
@@ -283,9 +277,7 @@ cv.addEventListener('pointerdown', function (e) { if (orbit.drag || !e.isPrimary
 function drop(e) { var g = orbit.drag; if (!g || e.pointerId !== g.id) return; orbit.drag = null; cv.style.cursor = 'grab'; if (e.type === 'pointerup') { if (g.m < 7) Scene.tap(e.clientX, e.clientY); else { if (e.timeStamp - g.t > 90) orbit.vy = orbit.vp = 0; tell('drag', e.clientX, e.clientY); } } }
 cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
 
-Scene.letterRect = function () { cam.updateMatrixWorld(); var v = letter.getWorldPosition(new T.Vector3()), d = v.distanceTo(cam.position), q = proj(v); return { x: q[0], y: q[1], w: .62 / (2 * Math.tan(18 * Math.PI / 180) * d) * H }; };
 Scene.head = function () { var q = proj(new T.Vector3(2.75, 2.9 + (mas.position.y - 1.03), 1.75)); return { x: q[0], y: q[1] }; };
-Scene.takeLetter = function (gone) { if (gone && letter.visible) burst(letter.position, 30, [0xffd21f, 0xffffff], 2, 1.5, .6, .12); letter.visible = lglow.visible = !gone; if (still) draw(0); };
 Scene.center = function (v) { focusTo = v ? 1 : 0; if (still) draw(0); };
 Scene.skip = function () { clock = Math.max(clock, IN); };
 Scene.party = function () { fw = 6; starT = 0; jump = 0; jumpKind = 0; };

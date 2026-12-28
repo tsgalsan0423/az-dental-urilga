@@ -18,13 +18,13 @@ function S(fn, a) { if (window.Scene && Scene.ok && Scene[fn]) return Scene[fn](
 function wait(ms) { return new Promise(function (r) { setTimeout(r, RM ? 0 : ms); }); }
 function anim(el, frames, ms, ease, opt) { var a = el.animate(frames, Object.assign({ duration: RM ? 1 : ms, easing: ease || 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }, opt)); return a.finished.catch(function () {}); }
 function clearAnims(root) { root.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); }
-function setStage(s) { stage = s; body.classList.remove('s-post', 's-card'); if (s !== 'hero') body.classList.add(s === 'post' ? 's-post' : 's-card'); S('center', s !== 'hero'); }
-/* захидал модноос нисэж ирнэ */
+function setStage(s) { stage = s; body.classList.remove('s-post', 's-card'); if (s !== 'done') body.classList.remove('inv-on'); if (s !== 'hero') body.classList.add(s === 'post' ? 's-post' : 's-card'); S('center', s !== 'hero'); }
+/* дугтуй "Урилгаа нээх" товчноос нисэж ирнэ */
 async function fly() {
   if (stage !== 'hero' || busy) return; busy = true; clearTimeout(timer); $('bubble').classList.remove('on'); S('skip');
-  var r = S('letterRect') || { x: innerWidth * .7, y: innerHeight * .5, w: 30 }, env = $('env');
+  var b = $('openInv').getBoundingClientRect(), r = { x: b.left + b.width / 2, y: b.top + b.height / 2, w: 60 }, env = $('env');
   $('post').hidden = false; setStage('post');
-  var w = env.offsetWidth, dx = r.x - innerWidth / 2, dy = r.y - innerHeight / 2, s = Math.max(.04, r.w / w); S('takeLetter', true);
+  var w = env.offsetWidth, dx = r.x - innerWidth / 2, dy = r.y - innerHeight / 2, s = Math.max(.04, r.w / w);
   await anim(env, [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ') rotate(4deg)' }, { transform: 'translate(' + dx * .75 + 'px,' + (dy - innerHeight * .16) + 'px) scale(' + (s + .22) + ') rotate(-14deg)', offset: .4 }, { transform: 'none' }], 1900, 'cubic-bezier(.45,.05,.25,1)');
   await wait(1300); await flip(); body.classList.add('ask'); busy = false; $('accept').focus({ preventScroll: true });
 }
@@ -66,7 +66,7 @@ decline.addEventListener('click', dodge);
 async function again() {
   if (busy) return; busy = true; var c = $('card'), env = $('env'); $('say').textContent = C.arrived;
   await anim(c, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(60px) rotateX(-30deg) scale(.6)', opacity: 0 }], 420, 'ease-in');
-  c.hidden = true; clearAnims(c); c.style.transform = ''; clearAnims($('post')); clearAnims(env); env.classList.remove('flipped'); env.querySelector('.flap').classList.remove('open'); decline.style.transform = ''; tries = 0; body.classList.remove('ask'); setStage('hero'); S('takeLetter', false); busy = false; snap(); $('toLetter').focus({ preventScroll: true }); arm(15000);
+  c.hidden = true; clearAnims(c); c.style.transform = ''; clearAnims($('post')); clearAnims(env); env.classList.remove('flipped'); env.querySelector('.flap').classList.remove('open'); decline.style.transform = ''; tries = 0; body.classList.remove('ask'); setStage('hero'); busy = false; snap(); $('openInv').focus({ preventScroll: true }); arm(15000);
 }
 $('again').onclick = again;
 
@@ -141,26 +141,26 @@ document.querySelectorAll('.pet').forEach(function (p, i) { p.addEventListener('
 var ti = 0, bt = 0, taps = 0;
 function place() { var h = S('head'), b = $('bubble'); if (!h) return; var w = b.offsetWidth; b.style.transform = 'translate(' + Math.min(innerWidth - w - 10, Math.max(10, h.x - w / 2)).toFixed(1) + 'px,' + Math.max(8, h.y - b.offsetHeight - 22).toFixed(1) + 'px)'; }
 function talk(m) { var h = S('head'), b = $('bubble'); if (!h || stage !== 'hero') return; b.textContent = m; place(); b.classList.add('on'); clearTimeout(bt); bt = setTimeout(function () { b.classList.remove('on'); }, 2800); }
-addEventListener('scenetap', function (e) { var k = e.detail.k; if (stage === 'hero' && !busy) arm(15000); if (k === 'letter' && stage === 'hero') return fly(); if (k === 'drag') return $('bubble').classList.remove('on'); if (k !== 'snow') { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} } if (k === 'tooth') { var L = lines('talk'); if (L.length) talk(L[ti % L.length]); ti++; }; if (k === 'gift' || k === 'star') Music.chime(); else Music.note(taps++); });
+addEventListener('scenetap', function (e) { var k = e.detail.k; if (stage === 'hero' && !busy) arm(15000); if (k === 'drag') return $('bubble').classList.remove('on'); if (k !== 'snow') { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} } if (k === 'tooth') { var L = lines('talk'); if (L.length) talk(L[ti % L.length]); ti++; }; if (k === 'gift' || k === 'star') Music.chime(); else Music.note(taps++); });
 
 var muted = false;
 function music(v) { v ? Music.start() : Music.stop(); $('sound').setAttribute('aria-pressed', String(Music.on)); $('sound').setAttribute('aria-label', Music.on ? 'Хөгжим унтраах' : 'Хөгжим асаах'); }
 $('sound').onclick = function () { muted = Music.on; music(!Music.on); };
 document.addEventListener('visibilitychange', function () { Music.hide(document.hidden); });
-$('toLetter').onclick = fly; $('accept').onclick = open;
+$('openInv').onclick = fly; $('accept').onclick = open;
 function arm(ms) { clearTimeout(timer); if (!RM) timer = setTimeout(fly, ms); }
 
 /* хуудас шинэчлэгдэхэд нээсэн карт хэвээр үлдэнэ */
 function snap() { var h = window.claude && claude.hot; if (h && h.snapshot) h.snapshot(function () { return { stage: stage, name: $('name').value }; }); }
 function start(d) { body.classList.add('in'); if (PREVIEW) return S('skip'); if (d && d.name) $('name').value = d.name; if (d && FACES[d.stage]) return showCard('form'); arm(14000); setTimeout(function () { if (stage === 'hero' && !busy && !ti) C.tapHint && talk(C.tapHint); }, 6300); }
-addEventListener('scene', function () { if (stage !== 'hero') { S('takeLetter', true); S('center', true); } });
+addEventListener('scene', function () { if (stage !== 'hero') S('center', true); });
 
 /* админы урьдчилж харах цонх */
 if (PREVIEW) {
   body.classList.add('preview');
   addEventListener('scene', function () { S('skip'); });
   addEventListener('message', function (e) { if (e.origin !== location.origin || e.source !== parent || !e.data || !e.data.content) return; applyContent(e.data.content); var v = e.data.view;
-    $('card').hidden = $('post').hidden = true; body.classList.remove('ask'); if (v === 'done') { showCard(v); makeInvite('Нэр Овог'); } else if (FACES[v]) showCard(v); else if (v === 'post') { $('post').hidden = false; $('env').classList.add('flipped'); setStage('post'); body.classList.add('ask'); } else setStage('hero'); S('takeLetter', v !== 'hero');
+    $('card').hidden = $('post').hidden = true; body.classList.remove('ask'); if (v === 'done') { showCard(v); makeInvite('Нэр Овог'); } else if (FACES[v]) showCard(v); else if (v === 'post') { $('post').hidden = false; $('env').classList.add('flipped'); setStage('post'); body.classList.add('ask'); } else setStage('hero');
     var t = Array.from($('card').querySelectorAll('[data-t]')).find(function (n) { return n.dataset.t === e.data.at && n.offsetParent; }); if (t) { var c = $('card'), r = t.getBoundingClientRect(), b = c.getBoundingClientRect(); c.scrollTop += r.top - b.top - c.clientHeight / 2; } });
   parent.postMessage('urilga-ready', location.origin);
 }
