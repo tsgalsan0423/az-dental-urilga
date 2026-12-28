@@ -1,7 +1,7 @@
 /* Instagram Story зураг (1080 × 1920): story.webp дэвсгэр дээр урилгын одоогийн бичвэрийг бичнэ. */
 (function () {
 'use strict';
-var W = 1080, H = 1920, TOP = 760, BOTTOM = 1510; /* дэвсгэр дээрх цагаан картын дотор тал */
+var W = 1080, H = 1920, TOP = 700, BOTTOM = 1570; /* дэвсгэр дээрх цагаан картын дотор тал */
 function image(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
 function wrap(g, text, max) {
   var out = []; text.split('\n').forEach(function (p) { var line = ''; p.split(/\s+/).filter(Boolean).forEach(function (w) { var t = line ? line + ' ' + w : w; if (line && g.measureText(t).width > max) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); }); return out;
@@ -14,12 +14,15 @@ async function draw(c, name) {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   var items = [];
   function text(v, font, size, lead, color, gap, max) { v = (v || '').trim(); if (!v) return; g.font = font.replace('$', size); var L = wrap(g, v, max || 920); L.forEach(function (t, i) { items.push({ t: t, font: g.font, h: lead, color: color, gap: i ? 0 : gap, max: 820 }); }); }
-  text(c.storyHello, '700 $px Cormorant', 74, 90, '#b8265a', 0);
-  items.push({ name: (name || '').trim(), h: 108, gap: 0 });
-  text(c.storyText, '500 $px Manrope', 37, 54, '#3a2350', 34, 760);
-  text(c.storyTitle, '700 $px Cormorant', 90, 104, 'title', 20, 800);
-  var facts = [c.dateShort, c.time].filter(Boolean).join(' · ');
-  text(facts, '700 $px Manrope', 42, 62, '#b8265a', 18); text(c.place, '700 $px Manrope', 35, 48, '#3a2350', facts ? 0 : 18, 780);
+  text(c.storyHello, '700 $px Cormorant', 66, 76, '#b8265a', 0);
+  items.push({ name: (name || '').trim(), h: 100, gap: 0 });
+  text(c.storyText, '500 $px Manrope', 34, 48, '#3a2350', 26, 760);
+  text(c.storyTitle, '700 $px Cormorant', 78, 82, 'title', 20, 820);
+  text(c.storySub, '700 $px Manrope', 32, 46, '#b8265a', 6);
+  text(c.storyNote, '500 $px Manrope', 31, 44, '#3a2350', 14, 720);
+  text([c.dateShort, c.time].filter(Boolean).join(' · '), '700 $px Manrope', 50, 66, '#b8265a', 22);
+  text(c.place, '700 $px Manrope', 38, 52, '#3a2350', 0, 780);
+  text(c.storyDress, '500 $px Manrope', 30, 44, '#3a2350', 4, 780);
   var total = items.reduce(function (n, i) { return n + i.h + (i.gap || 0); }, 0), k = Math.min(1, (BOTTOM - TOP) / total), y = 0;
   g.save(); g.translate(W / 2, TOP + (BOTTOM - TOP - total * k) / 2); g.scale(k, k);
   items.forEach(function (i) {
